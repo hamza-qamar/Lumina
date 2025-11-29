@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Note {
+  id        String   @id @default(uuid())
+  title     String
+  type      String   // e.g., "PDF", "DOCX", "YOUTUBE"
+  filePath  String?  // Path to the file locally
+  content   String?  // The AI generated text (we will use this later)
+  createdAt DateTime @default(now())
+}
